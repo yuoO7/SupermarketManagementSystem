@@ -1,0 +1,8 @@
+package org.jeecg.modules.supermarket.mapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+import org.jeecg.modules.supermarket.entity.SaleReturnOrder;
+public interface SaleReturnOrderMapper extends BaseMapper<SaleReturnOrder> {
+ @Select("select * from sm_sale_return_order where id=#{id} and del_flag=0 for update") SaleReturnOrder selectForUpdate(@Param("id") String id);
+}
